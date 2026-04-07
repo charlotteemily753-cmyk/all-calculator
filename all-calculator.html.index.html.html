@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>All Calculator – Free Online Calculators for Finance, Math, Health & Construction</title>
+<meta name="description" content="Free online calculators for finance, math, health, and construction. Fast, accurate, and easy-to-use tools for everyday calculations."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2563eb;--blue-dark:#1d4ed8;--navy:#1e293b;--sky:#38bdf8;
+  --bg:#f8fafc;--white:#ffffff;--gray:#64748b;--gray-light:#e2e8f0;
+  --green:#10b981;--orange:#f59e0b;--purple:#8b5cf6;--red:#ef4444;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08);
+  --shadow:0 4px 24px rgba(37,99,235,.10);
+  --shadow-lg:0 12px 48px rgba(37,99,235,.16);
+  --radius:16px;--radius-sm:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--navy);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;line-height:1.2}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#f1f5f9}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--gray-light);padding:0 5vw}
+.nav-inner{max-width:1280px;margin:auto;display:flex;align-items:center;height:64px;gap:2rem}
+.logo{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--blue);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--blue),var(--sky));border-radius:10px;display:grid;place-items:center;color:#fff;font-size:1.1rem}
+nav ul{display:flex;gap:.25rem;list-style:none;margin-left:auto}
+nav a{text-decoration:none;color:var(--gray);font-weight:500;font-size:.92rem;padding:.5rem .85rem;border-radius:8px;transition:.2s}
+nav a:hover{color:var(--blue);background:#eff6ff}
+.nav-cta{background:var(--blue)!important;color:#fff!important;border-radius:8px!important}
+.nav-cta:hover{background:var(--blue-dark)!important;color:#fff!important}
+.ham{display:none;background:none;border:none;cursor:pointer;padding:.5rem;color:var(--navy);font-size:1.4rem}
+
+/* ── HERO ── */
+.hero{padding:80px 5vw 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#eff6ff 0%,#f0f9ff 50%,#f8fafc 100%);z-index:0}
+.hero-bg-shapes{position:absolute;inset:0;z-index:0;overflow:hidden}
+.shape{position:absolute;border-radius:50%;filter:blur(60px);opacity:.4}
+.s1{width:500px;height:500px;background:var(--sky);top:-200px;right:-100px}
+.s2{width:300px;height:300px;background:var(--blue);bottom:-100px;left:-50px;opacity:.2}
+.hero-inner{max-width:1280px;margin:auto;position:relative;z-index:1;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:#eff6ff;color:var(--blue);padding:.4rem 1rem;border-radius:20px;font-size:.85rem;font-weight:600;margin-bottom:1.5rem;border:1px solid #bfdbfe}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:var(--navy);max-width:800px;margin:0 auto 1.25rem}
+.hero h1 span{color:var(--blue)}
+.hero p{font-size:1.1rem;color:var(--gray);max-width:600px;margin:0 auto 2.5rem}
+
+/* ── SEARCH BOX ── */
+.search-wrap{max-width:620px;margin:0 auto 3rem;position:relative}
+.search-box{width:100%;padding:1.1rem 1.5rem 1.1rem 3.5rem;border-radius:50px;border:2px solid var(--gray-light);background:#fff;font-size:1rem;font-family:'DM Sans',sans-serif;box-shadow:var(--shadow);outline:none;transition:.3s;color:var(--navy)}
+.search-box:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.search-icon{position:absolute;left:1.2rem;top:50%;transform:translateY(-50%);color:var(--gray);font-size:1.2rem;pointer-events:none}
+.search-btn{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:var(--blue);color:#fff;border:none;padding:.65rem 1.5rem;border-radius:40px;cursor:pointer;font-weight:600;font-size:.9rem;font-family:'DM Sans',sans-serif;transition:.2s}
+.search-btn:hover{background:var(--blue-dark)}
+.search-results{position:absolute;top:calc(100% + .5rem);left:0;right:0;background:#fff;border-radius:var(--radius);border:1px solid var(--gray-light);box-shadow:var(--shadow-lg);z-index:50;display:none;overflow:hidden}
+.search-results.show{display:block}
+.sr-item{padding:.85rem 1.25rem;cursor:pointer;display:flex;align-items:center;gap:.75rem;font-size:.93rem;transition:.15s}
+.sr-item:hover{background:#f8fafc;color:var(--blue)}
+.sr-cat{font-size:.75rem;color:var(--gray);font-weight:500;background:var(--gray-light);padding:.15rem .5rem;border-radius:4px}
+.hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap}
+.stat{text-align:center}
+.stat strong{display:block;font-size:1.8rem;font-weight:800;color:var(--blue);font-family:'Syne',sans-serif}
+.stat span{font-size:.85rem;color:var(--gray)}
+
+/* ── SECTION WRAPPERS ── */
+section{padding:60px 5vw}
+.section-inner{max-width:1280px;margin:auto}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.75rem;display:block}
+.section-header h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:var(--navy)}
+.section-header p{color:var(--gray);margin-top:.75rem;font-size:1rem;max-width:520px;margin-left:auto;margin-right:auto}
+
+/* ── CATEGORY GRID ── */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.25rem}
+.cat-card{background:#fff;border-radius:var(--radius);padding:1.75rem 1.5rem;border:1.5px solid var(--gray-light);cursor:pointer;transition:.25s;display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;text-decoration:none;color:inherit}
+.cat-card:hover{border-color:var(--blue);box-shadow:var(--shadow);transform:translateY(-3px)}
+.cat-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;flex-shrink:0}
+.cat-name{font-weight:700;font-size:1rem;font-family:'Syne',sans-serif;color:var(--navy)}
+.cat-count{font-size:.8rem;color:var(--gray)}
+.ic-finance{background:#eff6ff;color:var(--blue)}
+.ic-health{background:#ecfdf5;color:var(--green)}
+.ic-math{background:#fef3c7;color:var(--orange)}
+.ic-construction{background:#f3f4f6;color:#374151}
+.ic-unit{background:#f5f3ff;color:var(--purple)}
+.ic-time{background:#fff1f2;color:var(--red)}
+
+/* ── CALCULATOR GRID ── */
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+.calc-card{background:#fff;border-radius:var(--radius);padding:1.5rem;border:1.5px solid var(--gray-light);cursor:pointer;transition:.25s;text-decoration:none;color:inherit}
+.calc-card:hover{border-color:var(--blue);box-shadow:var(--shadow);transform:translateY(-3px)}
+.calc-card-top{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.calc-thumb{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;flex-shrink:0}
+.calc-name{font-weight:700;font-size:.97rem;font-family:'Syne',sans-serif;color:var(--navy)}
+.calc-desc{font-size:.83rem;color:var(--gray);line-height:1.5}
+.calc-badge{display:inline-block;font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:20px;margin-top:.75rem}
+.badge-popular{background:#eff6ff;color:var(--blue)}
+.badge-new{background:#ecfdf5;color:var(--green)}
+
+/* ── AD PLACEHOLDERS ── */
+.ad-banner{background:linear-gradient(135deg,#f8fafc,#f1f5f9);border:1.5px dashed #cbd5e1;border-radius:var(--radius-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94a3b8;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600;gap:.25rem}
+.ad-top{width:100%;height:90px;margin-bottom:1rem}
+.ad-sidebar{width:160px;min-height:600px;flex-shrink:0}
+.ad-inline{width:100%;height:90px;margin:1.5rem 0}
+.ad-label{font-size:.65rem;color:#94a3b8}
+
+/* ── CALCULATOR PAGE LAYOUT ── */
+.calc-page{display:none}
+.calc-page.active{display:block}
+.calc-page-inner{max-width:1280px;margin:auto;padding:2rem 5vw;display:grid;grid-template-columns:1fr 300px;gap:2rem;align-items:start}
+.calc-main{}
+.calc-sidebar{}
+.breadcrumb{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--gray);margin-bottom:1.5rem;flex-wrap:wrap}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.breadcrumb span{color:#cbd5e1}
+.calc-tool-card{background:#fff;border-radius:var(--radius);border:1.5px solid var(--gray-light);padding:2rem;box-shadow:var(--shadow-sm);margin-bottom:1.5rem}
+.calc-tool-card h2{font-size:1.5rem;margin-bottom:.25rem;color:var(--navy)}
+.calc-tool-card .subtitle{color:var(--gray);font-size:.92rem;margin-bottom:1.75rem}
+.input-group{margin-bottom:1.25rem}
+.input-group label{display:block;font-weight:600;font-size:.87rem;margin-bottom:.5rem;color:var(--navy)}
+.input-group input,.input-group select{width:100%;padding:.85rem 1rem;border-radius:10px;border:1.5px solid var(--gray-light);font-size:.95rem;font-family:'DM Sans',sans-serif;color:var(--navy);transition:.2s;outline:none;background:#fff}
+.input-group input:focus,.input-group select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.calc-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Syne',sans-serif;cursor:pointer;transition:.25s;margin-top:.5rem;letter-spacing:.01em}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,99,235,.35)}
+.calc-btn:active{transform:none}
+.result-box{margin-top:1.5rem;background:linear-gradient(135deg,#eff6ff,#e0f2fe);border-radius:12px;padding:1.5rem;border:1px solid #bfdbfe;display:none}
+.result-box.show{display:block}
+.result-main{font-size:2rem;font-weight:800;color:var(--blue);font-family:'Syne',sans-serif}
+.result-label{font-size:.85rem;color:var(--gray);margin-bottom:.5rem}
+.result-breakdown{margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.rb-item{background:#fff;border-radius:10px;padding:.85rem 1rem}
+.rb-item .rb-val{font-weight:700;color:var(--navy);font-size:1.05rem}
+.rb-item .rb-lab{font-size:.78rem;color:var(--gray)}
+.chart-wrap{width:100%;height:240px;margin-top:1.5rem;position:relative}
+
+/* ── SEO CONTENT ── */
+.seo-content{background:#fff;border-radius:var(--radius);border:1.5px solid var(--gray-light);padding:2rem;box-shadow:var(--shadow-sm)}
+.seo-content h2{font-size:1.3rem;color:var(--navy);margin:1.5rem 0 .75rem}
+.seo-content h2:first-child{margin-top:0}
+.seo-content p{color:#475569;font-size:.93rem;margin-bottom:1rem;line-height:1.7}
+.seo-content ul{color:#475569;font-size:.93rem;padding-left:1.5rem;margin-bottom:1rem}
+.seo-content ul li{margin-bottom:.4rem;line-height:1.6}
+.formula-box{background:#f8fafc;border-left:4px solid var(--blue);padding:1rem 1.25rem;border-radius:0 8px 8px 0;font-family:'Courier New',monospace;font-size:.9rem;color:var(--navy);margin:1rem 0}
+.faq-item{border-bottom:1px solid var(--gray-light);padding:1rem 0}
+.faq-q{font-weight:700;font-size:.95rem;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-a{color:#475569;font-size:.88rem;margin-top:.6rem;line-height:1.6;display:none}
+.faq-a.open{display:block}
+.faq-icon{font-size:1.2rem;color:var(--gray);transition:.25s;flex-shrink:0}
+.faq-icon.open{transform:rotate(45deg);color:var(--blue)}
+
+/* ── SIDEBAR WIDGETS ── */
+.sidebar-widget{background:#fff;border-radius:var(--radius);border:1.5px solid var(--gray-light);padding:1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow-sm)}
+.sidebar-widget h3{font-size:1rem;font-family:'Syne',sans-serif;color:var(--navy);margin-bottom:1rem}
+.related-link{display:flex;align-items:center;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--gray-light);text-decoration:none;color:var(--navy);font-size:.87rem;transition:.2s}
+.related-link:last-child{border-bottom:none}
+.related-link:hover{color:var(--blue)}
+.related-link-icon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:.85rem;flex-shrink:0}
+
+/* ── WHY US ── */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem}
+.feature-card{background:#fff;border-radius:var(--radius);padding:1.75rem 1.5rem;border:1.5px solid var(--gray-light);text-align:center}
+.feat-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.feat-title{font-weight:700;font-size:1rem;font-family:'Syne',sans-serif;margin-bottom:.5rem;color:var(--navy)}
+.feat-desc{font-size:.85rem;color:var(--gray);line-height:1.6}
+
+/* ── BLOG ── */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem}
+.blog-card{background:#fff;border-radius:var(--radius);border:1.5px solid var(--gray-light);overflow:hidden;cursor:pointer;transition:.25s;text-decoration:none;color:inherit}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.blog-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.blog-body{padding:1.25rem}
+.blog-meta{font-size:.78rem;color:var(--gray);margin-bottom:.5rem}
+.blog-title{font-weight:700;font-size:1rem;font-family:'Syne',sans-serif;color:var(--navy);margin-bottom:.5rem}
+.blog-excerpt{font-size:.83rem;color:var(--gray);line-height:1.6}
+.blog-tag{display:inline-block;background:#eff6ff;color:var(--blue);font-size:.73rem;font-weight:600;padding:.2rem .6rem;border-radius:4px;margin-top:.75rem}
+
+/* ── DARK MODE TOGGLE ── */
+.dark-toggle{position:fixed;bottom:2rem;right:2rem;width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;border:none;cursor:pointer;font-size:1.2rem;z-index:200;box-shadow:0 4px 20px rgba(0,0,0,.2);transition:.3s;display:flex;align-items:center;justify-content:center}
+.dark-toggle:hover{transform:scale(1.1)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);color:#cbd5e1;padding:60px 5vw 30px}
+.footer-inner{max-width:1280px;margin:auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .logo{color:#fff;font-size:1.2rem;margin-bottom:1rem;display:flex}
+.footer-brand p{font-size:.87rem;line-height:1.7;max-width:280px}
+.footer-col h4{font-family:'Syne',sans-serif;font-weight:700;color:#fff;margin-bottom:1rem;font-size:.95rem}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:.6rem}
+.footer-col ul li a{color:#94a3b8;text-decoration:none;font-size:.85rem;transition:.2s}
+.footer-col ul li a:hover{color:#38bdf8}
+.footer-bottom{border-top:1px solid #334155;padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:#64748b;flex-wrap:gap}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:#64748b;text-decoration:none;transition:.2s}
+.footer-links a:hover{color:#38bdf8}
+
+/* ── DARK MODE ── */
+body.dark{--bg:#0f172a;--navy:#f1f5f9;--gray:#94a3b8;--gray-light:#1e293b;--white:#1e293b}
+body.dark nav{background:rgba(15,23,42,.9)}
+body.dark .cat-card,body.dark .calc-card,body.dark .seo-content,body.dark .sidebar-widget,body.dark .calc-tool-card,body.dark .feature-card,body.dark .blog-card{background:#1e293b;border-color:#334155}
+body.dark .search-box{background:#1e293b;border-color:#334155;color:#f1f5f9}
+body.dark .rb-item{background:#0f172a}
+body.dark .input-group input,body.dark .input-group select{background:#0f172a;border-color:#334155;color:#f1f5f9}
+
+/* ── MOBILE ── */
+.sticky-mobile-ad{display:none;position:fixed;bottom:0;left:0;right:0;z-index:150;background:#fff;border-top:1px solid var(--gray-light);height:60px;align-items:center;justify-content:center}
+
+@media(max-width:1024px){
+  .calc-page-inner{grid-template-columns:1fr}
+  .ad-sidebar{display:none}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav ul{display:none}
+  nav ul.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#fff;padding:1rem;box-shadow:var(--shadow-lg);gap:.5rem;border-bottom:1px solid var(--gray-light)}
+  body.dark nav ul.open{background:#1e293b}
+  .ham{display:block}
+  .hero{padding:48px 5vw 40px}
+  .input-row{grid-template-columns:1fr}
+  .result-breakdown{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .sticky-mobile-ad{display:flex}
+  .hero-stats{gap:1.25rem}
+  section{padding:40px 5vw}
+}
+@media(max-width:480px){
+  .calc-grid{grid-template-columns:1fr 1fr}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .blog-grid{grid-template-columns:1fr}
+}
+
+/* ── PAGE TRANSITION ── */
+.page{display:none;animation:fadeUp .35s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ── CHART BARS (pure CSS) ── */
+.bar-chart{display:flex;gap:6px;align-items:flex-end;height:180px;padding:0 1rem}
+.bar{flex:1;background:linear-gradient(to top,var(--blue),var(--sky));border-radius:6px 6px 0 0;position:relative;transition:height .6s cubic-bezier(.34,1.56,.64,1)}
+.bar-label{text-align:center;font-size:.65rem;color:var(--gray);margin-top:.4rem}
+.bar-wrap{display:flex;flex-direction:column;align-items:center;flex:1}
+.pie-chart{width:180px;height:180px;border-radius:50%;margin:1rem auto;position:relative}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="showPage('home')">
+      <div class="logo-icon">∑</div>
+      All Calculator
+    </a>
+    <ul id="navMenu">
+      <li><a href="#" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" onclick="showPage('calculators')">Calculators</a></li>
+      <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+      <li><a href="#" onclick="showPage('about')">About</a></li>
+      <li><a href="#" onclick="showPage('contact')" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="ham" onclick="toggleNav()">☰</button>
+  </div>
+</nav>
+
+<!-- STICKY MOBILE AD -->
+<div class="sticky-mobile-ad">
+  <div class="ad-banner" style="width:320px;height:50px">
+    <script>atOptions={'key':'227452d43c7af1c138974ab9a0c1189e','format':'iframe','height':50,'width':320,'params':{}}</script>
+    <script src="https://www.highperformanceformat.com/227452d43c7af1c138974ab9a0c1189e/invoke.js"></script>
+    <span>📢 Advertisement</span>
+  </div>
+</div>
+
+<!-- DARK MODE TOGGLE -->
+<button class="dark-toggle" onclick="toggleDark()" id="darkBtn">🌙</button>
+
+<!-- POPUP SCRIPT -->
+<script src="https://pl28302412.profitablecpmratenetwork.com/43/d4/c5/43d4c5e28563753149e1e3fc32cc8484.js"></script>
+
+<!-- ======================================================
+     PAGE: HOME
+====================================================== -->
+<div id="home" class="page active">
+
+<!-- TOP AD BANNER -->
+<div style="padding:.5rem 5vw;background:#f1f5f9">
+  <div class="ad-banner ad-top" style="max-width:728px;margin:auto">
+    <script>atOptions={'key':'fca173d84aeeffda8b310f282304b04b','format':'iframe','height':60,'width':468,'params':{}}</script>
+    <script src="https://www.highperformanceformat.com/fca173d84aeeffda8b310f282304b04b/invoke.js"></script>
+    <span>📢 Advertisement</span><span class="ad-label">728×90</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-badge">🧮 100% Free · No Sign-up Required</div>
+    <h1>Free Online Calculators for<br><span>Finance, Math, Health</span> &amp; Construction</h1>
+    <p>Fast, accurate, and easy-to-use calculators for everyday problems. No ads on results, no sign-up, no nonsense.</p>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-box" id="searchBox" type="text" placeholder="Search 200+ calculators…" oninput="handleSearch(this.value)" onblur="hideSearch()"/>
+      <button class="search-btn">Search</button>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><strong>200+</strong><span>Calculators</span></div>
+      <div class="stat"><strong>10M+</strong><span>Calculations</span></div>
+      <div class="stat"><strong>4.9★</strong><span>User Rating</span></div>
+      <div class="stat"><strong>100%</strong><span>Free Forever</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section style="background:#fff">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Browse by Category</span>
+      <h2>All Calculator Categories</h2>
+      <p>From mortgage payments to BMI calculations, find the right tool instantly.</p>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-card" href="#" onclick="showCalcPage('mortgage')">
+        <div class="cat-icon ic-finance">💰</div>
+        <div><div class="cat-name">Finance</div><div class="cat-count">42 calculators</div></div>
+      </a>
+      <a class="cat-card" href="#" onclick="showCalcPage('bmi')">
+        <div class="cat-icon ic-health">❤️</div>
+        <div><div class="cat-name">Health</div><div class="cat-count">38 calculators</div></div>
+      </a>
+      <a class="cat-card" href="#" onclick="showCalcPage('percentage')">
+        <div class="cat-icon ic-math">📐</div>
+        <div><div class="cat-name">Math</div><div class="cat-count">55 calculators</div></div>
+      </a>
+      <a class="cat-card" href="#" onclick="showCalcPage('concrete')">
+        <div class="cat-icon ic-construction">🏗️</div>
+        <div><div class="cat-name">Construction</div><div class="cat-count">28 calculators</div></div>
+      </a>
+      <a class="cat-card" href="#" onclick="showCalcPage('length')">
+        <div class="cat-icon ic-unit">📏</div>
+        <div><div class="cat-name">Unit Converters</div><div class="cat-count">31 calculators</div></div>
+      </a>
+      <a class="cat-card" href="#" onclick="showCalcPage('age')">
+        <div class="cat-icon ic-time">⏱️</div>
+        <div><div class="cat-name">Time</div><div class="cat-count">12 calculators</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR CALCULATORS -->
+<section>
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Most Used</span>
+      <h2>Popular Calculators</h2>
+    </div>
+    <div class="calc-grid" id="popularGrid"></div>
+  </div>
+</section>
+
+<!-- AD BETWEEN SECTIONS -->
+<div style="padding:0 5vw">
+  <div class="ad-banner ad-inline" style="max-width:728px;margin:auto">
+    <script>atOptions={'key':'b914b178598920ae0a19d9a48e725a2f','format':'iframe','height':300,'width':160,'params':{}}</script>
+    <script src="https://www.highperformanceformat.com/b914b178598920ae0a19d9a48e725a2f/invoke.js"></script>
+    <span>📢 Advertisement</span><span class="ad-label">728×90</span>
+  </div>
+</div>
+
+<!-- LATEST CALCULATORS -->
+<section style="background:#fff">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Recently Added</span>
+      <h2>Latest Calculators</h2>
+    </div>
+    <div class="calc-grid" id="latestGrid"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section>
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Why All Calculator</span>
+      <h2>Built for Speed, Accuracy & Simplicity</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><span class="feat-icon">⚡</span><div class="feat-title">Lightning Fast</div><div class="feat-desc">Results in milliseconds. No waiting, no spinning loaders.</div></div>
+      <div class="feature-card"><span class="feat-icon">🎯</span><div class="feat-title">100% Accurate</div><div class="feat-desc">Built on verified formulas used by professionals worldwide.</div></div>
+      <div class="feature-card"><span class="feat-icon">📱</span><div class="feat-title">Mobile First</div><div class="feat-desc">Perfectly optimized for phones, tablets, and desktops.</div></div>
+      <div class="feature-card"><span class="feat-icon">🔒</span><div class="feat-title">Privacy Safe</div><div class="feat-desc">All calculations happen in your browser. We store nothing.</div></div>
+      <div class="feature-card"><span class="feat-icon">📊</span><div class="feat-title">Visual Results</div><div class="feat-desc">Interactive charts and breakdowns for deeper insights.</div></div>
+      <div class="feature-card"><span class="feat-icon">🆓</span><div class="feat-title">Always Free</div><div class="feat-desc">No subscriptions, no paywalls. Every tool is 100% free.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section style="background:#fff">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Learn & Understand</span>
+      <h2>From Our Blog</h2>
+    </div>
+    <div class="blog-grid">
+      <a class="blog-card" href="#" onclick="showPage('blog')">
+        <div class="blog-img" style="background:#eff6ff">🏠</div>
+        <div class="blog-body">
+          <div class="blog-meta">Finance · June 12, 2025</div>
+          <div class="blog-title">How to Calculate Your Mortgage Payment Step-by-Step</div>
+          <div class="blog-excerpt">Understanding the mortgage formula helps you plan smarter and avoid surprises at closing.</div>
+          <span class="blog-tag">Finance</span>
+        </div>
+      </a>
+      <a class="blog-card" href="#" onclick="showPage('blog')">
+        <div class="blog-img" style="background:#ecfdf5">⚖️</div>
+        <div class="blog-body">
+          <div class="blog-meta">Health · June 10, 2025</div>
+          <div class="blog-title">BMI Explained: What Your Number Really Means</div>
+          <div class="blog-excerpt">BMI is a starting point, not a verdict. Learn what it measures and what it doesn't.</div>
+          <span class="blog-tag">Health</span>
+        </div>
+      </a>
+      <a class="blog-card" href="#" onclick="showPage('blog')">
+        <div class="blog-img" style="background:#fef3c7">📊</div>
+        <div class="blog-body">
+          <div class="blog-meta">Math · June 8, 2025</div>
+          <div class="blog-title">Percentage Formulas Every Student Should Know</div>
+          <div class="blog-excerpt">From simple percentages to percentage change — master the formulas with real examples.</div>
+          <span class="blog-tag">Math</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /home -->
+
+
+<!-- ======================================================
+     PAGE: ALL CALCULATORS
+====================================================== -->
+<div id="calculators" class="page">
+  <section>
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">All Tools</span>
+        <h2>All Calculators</h2>
+        <p>200+ free calculators organized by category.</p>
+      </div>
+
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem" id="catFilters"></div>
+
+      <div class="calc-grid" id="allCalcGrid"></div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ======================================================
+     PAGE: CALCULATOR (individual)
+====================================================== -->
+<div id="calcPage" class="page">
+  <!-- mortgage -->
+  <div id="cp-mortgage" class="calc-page">
+    <div class="calc-page-inner">
+      <div class="calc-main">
+        <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><a href="#" onclick="showPage('calculators')">Finance</a><span>›</span>Mortgage Calculator</div>
+        <div class="ad-banner ad-inline">
+          <span>📢 Advertisement</span><span class="ad-label">Header Ad</span>
+        </div>
+        <div class="calc-tool-card">
+          <h2>Mortgage Calculator</h2>
+          <p class="subtitle">Calculate your monthly mortgage payment including principal, interest, taxes and insurance.</p>
+          <div class="input-row">
+            <div class="input-group"><label>Home Price ($)</label><input id="m-price" type="number" value="350000" placeholder="350000"/></div>
+            <div class="input-group"><label>Down Payment ($)</label><input id="m-down" type="number" value="70000" placeholder="70000"/></div>
+          </div>
+          <div class="input-row">
+            <div class="input-group"><label>Loan Term (years)</label><select id="m-term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></div>
+            <div class="input-group"><label>Annual Interest Rate (%)</label><input id="m-rate" type="number" value="6.5" step="0.1" placeholder="6.5"/></div>
+          </div>
+          <div class="input-row">
+            <div class="input-group"><label>Property Tax ($/yr)</label><input id="m-tax" type="number" value="3000" placeholder="3000"/></div>
+            <div class="input-group"><label>Home Insurance ($/yr)</label><input id="m-ins" type="number" value="1200" placeholder="1200"/></div>
+          </div>
+          <button class="calc-btn" onclick="calcMortgage()">Calculate Payment</button>
+          <div class="result-box" id="m-result">
+            <div class="result-label">Monthly Payment</div>
+            <div class="result-main" id="m-monthly"></div>
+            <div class="result-breakdown">
+              <div class="rb-item"><div class="rb-val" id="m-pi"></div><div class="rb-lab">Principal & Interest</div></div>
+              <div class="rb-item"><div class="rb-val" id="m-taxm"></div><div class="rb-lab">Property Tax/mo</div></div>
+              <div class="rb-item"><div class="rb-val" id="m-insm"></div><div class="rb-lab">Insurance/mo</div></div>
+              <div class="rb-item"><div class="rb-val" id="m-total-int"></div><div class="rb-lab">Total Interest Paid</div></div>
+            </div>
+            <div class="chart-wrap" id="m-chart"></div>
+          </div>
+        </div>
+        <div class="ad-banner ad-inline"><span>📢 Advertisement</span><span class="ad-label">After Results</span></div>
+        <div class="seo-content">
+          <h2>What is a Mortgage Calculator?</h2>
+          <p>A mortgage calculator helps you estimate your monthly home loan payment. By entering your home price, down payment, loan term, and interest rate, you instantly see what you'll owe each month — before ever meeting with a lender.</p>
+          <h2>Mortgage Payment Formula</h2>
+          <div class="formula-box">M = P × [r(1+r)ⁿ] / [(1+r)ⁿ − 1]<br><br>M = Monthly payment<br>P = Principal loan amount<br>r = Monthly interest rate (annual rate ÷ 12)<br>n = Total number of payments (years × 12)</div>
+          <h2>Example Calculation</h2>
+          <p>For a $280,000 loan at 6.5% for 30 years: Monthly rate = 6.5% / 12 = 0.5417%. n = 360 payments. Monthly P&I ≈ <strong>$1,770</strong>.</p>
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What credit score do I need for a mortgage? <span class="faq-icon">+</span></div><div class="faq-a">Most conventional loans require a minimum score of 620. FHA loans may accept scores as low as 580 with a 3.5% down payment.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How much should my down payment be? <span class="faq-icon">+</span></div><div class="faq-a">20% is the traditional target to avoid PMI (private mortgage insurance). However, many programs allow 3–5% down for qualified buyers.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is a 15-year or 30-year mortgage better? <span class="faq-icon">+</span></div><div class="faq-a">15-year mortgages have higher monthly payments but you pay significantly less interest overall. 30-year mortgages offer lower payments and more flexibility.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I pay off my mortgage early? <span class="faq-icon">+</span></div><div class="faq-a">Yes! Extra principal payments can dramatically shorten your loan term and save thousands in interest. Check your loan for prepayment penalties first.</div></div>
+        </div>
+      </div>
+      <div class="calc-sidebar">
+        <div class="sidebar-widget">
+          <h3>Related Calculators</h3>
+          <a class="related-link" href="#" onclick="showCalcPage('loan')"><div class="related-link-icon ic-finance" style="border-radius:8px">🏦</div>Loan Calculator</a>
+          <a class="related-link" href="#" onclick="showCalcPage('compound')"><div class="related-link-icon ic-finance" style="border-radius:8px">📈</div>Compound Interest</a>
+          <a class="related-link" href="#" onclick="showCalcPage('investment')"><div class="related-link-icon ic-finance" style="border-radius:8px">💼</div>Investment Calculator</a>
+          <a class="related-link" href="#" onclick="showCalcPage('creditcard')"><div class="related-link-icon ic-finance" style="border-radius:8px">💳</div>Credit Card Calculator</a>
+        </div>
+        <div class="ad-banner ad-sidebar">
+          <script>atOptions={'key':'b914b178598920ae0a19d9a48e725a2f','format':'iframe','height':300,'width':160,'params':{}}</script>
+          <script src="https://www.highperformanceformat.com/b914b178598920ae0a19d9a48e725a2f/invoke.js"></script>
+          <span>📢 Ad</span><span class="ad-label">160×600</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BMI -->
+  <div id="cp-bmi" class="calc-page">
+    <div class="calc-page-inner">
+      <div class="calc-main">
+        <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><a href="#" onclick="showPage('calculators')">Health</a><span>›</span>BMI Calculator</div>
+        <div class="calc-tool-card">
+          <h2>BMI Calculator</h2>
+          <p class="subtitle">Calculate your Body Mass Index (BMI) and find your healthy weight range.</p>
+          <div class="input-row">
+            <div class="input-group"><label>Unit System</label><select id="bmi-unit" onchange="toggleBmiUnit()"><option value="imperial">Imperial (lbs, in)</option><option value="metric">Metric (kg, cm)</option></select></div>
+            <div class="input-group"><label>Age</label><input id="bmi-age" type="number" value="30" placeholder="30"/></div>
+          </div>
+          <div class="input-row" id="bmi-imperial">
+            <div class="input-group"><label>Height (ft)</label><input id="bmi-ft" type="number" value="5" placeholder="5"/></div>
+            <div class="input-group"><label>Height (in)</label><input id="bmi-in" type="number" value="10" placeholder="10"/></div>
+          </div>
+          <div class="input-row" id="bmi-metric" style="display:none">
+            <div class="input-group"><label>Height (cm)</label><input id="bmi-cm" type="number" value="178" placeholder="178"/></div>
+          </div>
+          <div class="input-row">
+            <div class="input-group"><label id="bmi-wlabel">Weight (lbs)</label><input id="bmi-weight" type="number" value="175" placeholder="175"/></div>
+            <div class="input-group"><label>Gender</label><select id="bmi-gender"><option>Male</option><option>Female</option></select></div>
+          </div>
+          <button class="calc-btn" onclick="calcBMI()">Calculate BMI</button>
+          <div class="result-box" id="bmi-result">
+            <div class="result-label">Your BMI</div>
+            <div class="result-main" id="bmi-val"></div>
+            <div style="margin-top:.75rem;font-size:1.1rem;font-weight:700" id="bmi-cat"></div>
+            <div class="result-breakdown">
+              <div class="rb-item"><div class="rb-val" id="bmi-healthy"></div><div class="rb-lab">Healthy Weight Range</div></div>
+              <div class="rb-item"><div class="rb-val" id="bmi-ideal"></div><div class="rb-lab">Ideal Weight</div></div>
+            </div>
+            <!-- BMI Scale Bar -->
+            <div style="margin-top:1.25rem">
+              <div style="display:flex;border-radius:8px;overflow:hidden;height:18px">
+                <div style="flex:1;background:#38bdf8" title="Underweight"></div>
+                <div style="flex:2;background:#10b981" title="Normal"></div>
+                <div style="flex:1;background:#f59e0b" title="Overweight"></div>
+                <div style="flex:1;background:#ef4444" title="Obese"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--gray);margin-top:.35rem">
+                <span>Underweight &lt;18.5</span><span>Normal 18.5–24.9</span><span>Overweight 25–29.9</span><span>Obese ≥30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-banner ad-inline"><span>📢 Advertisement</span></div>
+        <div class="seo-content">
+          <h2>What is BMI?</h2>
+          <p>Body Mass Index (BMI) is a numerical value derived from your height and weight. It's widely used as a screening tool to identify potential weight problems in adults.</p>
+          <h2>BMI Formula</h2>
+          <div class="formula-box">BMI = weight (kg) / height² (m²)<br><br>Imperial: BMI = 703 × weight (lbs) / height² (inches²)</div>
+          <h2>BMI Categories</h2>
+          <ul><li><strong>Under 18.5</strong> — Underweight</li><li><strong>18.5 – 24.9</strong> — Normal / Healthy weight</li><li><strong>25.0 – 29.9</strong> — Overweight</li><li><strong>30.0 and above</strong> — Obese</li></ul>
+          <h2>FAQ</h2>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is BMI accurate for everyone? <span class="faq-icon">+</span></div><div class="faq-a">BMI doesn't distinguish between fat and muscle, so athletes may be classified as overweight even when healthy. It's a useful screening tool but not a diagnostic measure.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is a healthy BMI? <span class="faq-icon">+</span></div><div class="faq-a">For adults, a BMI between 18.5 and 24.9 is considered healthy by the World Health Organization.</div></div>
+        </div>
+      </div>
+      <div class="calc-sidebar">
+        <div class="sidebar-widget">
+          <h3>Related Calculators</h3>
+          <a class="related-link" href="#" onclick="showCalcPage('calories')"><div class="related-link-icon ic-health" style="border-radius:8px">🔥</div>Calories Calculator</a>
+          <a class="related-link" href="#" onclick="showCalcPage('bodyfat')"><div class="related-link-icon ic-health" style="border-radius:8px">💪</div>Body Fat Calculator</a>
+          <a class="related-link" href="#" onclick="showCalcPage('idealweight')"><div class="related-link-icon ic-health" style="border-radius:8px">⚖️</div>Ideal Weight</a>
+        </div>
+        <div class="ad-banner ad-sidebar"><span>📢 Ad</span><span class="ad-label">160×600</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERCENTAGE -->
+  <div id="cp-percentage" class="calc-page">
+    <div class="calc-page-inner">
+      <div class="calc-main">
+        <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><a href="#" onclick="showPage('calculators')">Math</a><span>›</span>Percentage Calculator</div>
+        <div class="calc-tool-card">
+          <h2>Percentage Calculator</h2>
+          <p class="subtitle">Calculate percentages, percentage change, and what percent one number is of another.</p>
+          <!-- Tab switcher -->
+          <div style="display:flex;gap:.5rem;margin-bottom:1.5rem;background:var(--bg);border-radius:10px;padding:4px">
+            <button onclick="switchPctTab(0)" id="ptab0" style="flex:1;padding:.6rem;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.85rem;background:var(--blue);color:#fff;transition:.2s">% of Number</button>
+            <button onclick="switchPctTab(1)" id="ptab1" style="flex:1;padding:.6rem;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.85rem;background:transparent;color:var(--gray);transition:.2s">% Change</button>
+            <button onclick="switchPctTab(2)" id="ptab2" style="flex:1;padding:.6rem;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.85rem;background:transparent;color:var(--gray);transition:.2s">X is % of Y</button>
+          </div>
+          <div id="ptab-content0">
+            <div class="input-row">
+              <div class="input-group"><label>Percentage (%)</label><input id="p-pct" type="number" value="15" placeholder="15"/></div>
+              <div class="input-group"><label>Of Number</label><input id="p-num" type="number" value="200" placeholder="200"/></div>
+            </div>
+          </div>
+          <div id="ptab-content1" style="display:none">
+            <div class="input-row">
+              <div class="input-group"><label>Original Value</label><input id="p-orig" type="number" value="100" placeholder="100"/></div>
+              <div class="input-group"><label>New Value</label><input id="p-new" type="number" value="125" placeholder="125"/></div>
+            </div>
+          </div>
+          <div id="ptab-content2" style="display:none">
+            <div class="input-row">
+              <div class="input-group"><label>Value (X)</label><input id="p-x" type="number" value="45" placeholder="45"/></div>
+              <div class="input-group"><label>Total (Y)</label><input id="p-y" type="number" value="180" placeholder="180"/></div>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calcPercentage()">Calculate</button>
+          <div class="result-box" id="pct-result">
+            <div class="result-label" id="pct-rlabel">Result</div>
+            <div class="result-main" id="pct-val"></div>
+            <div style="margin-top:.75rem;font-size:.9rem;color:var(--gray)" id="pct-explain"></div>
+          </div>
+        </div>
+        <div class="ad-banner ad-inline"><span>📢 Advertisement</span></div>
+        <div class="seo-content">
+          <h2>Percentage Formulas</h2>
+          <div class="formula-box">Percentage of a number:<br>Result = (Percentage / 100) × Number<br><br>Percentage change:<br>Change% = ((New - Old) / |Old|) × 100<br><br>X is what % of Y:<br>Result = (X / Y) × 100</div>
+          <h2>FAQ</h2>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I calculate a 20% tip? <span class="faq-icon">+</span></div><div class="faq-a">Multiply your bill by 0.20. Or use our calculator: enter 20% of your bill amount.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is percentage change? <span class="faq-icon">+</span></div><div class="faq-a">Percentage change shows how much a value has increased or decreased relative to its original value. A positive result is an increase; negative is a decrease.</div></div>
+        </div>
+      </div>
+      <div class="calc-sidebar">
+        <div class="sidebar-widget">
+          <h3>Related Calculators</h3>
+          <a class="related-link" href="#" onclick="showCalcPage('fraction')"><div class="related-link-icon ic-math" style="border-radius:8px">½</div>Fraction Calculator</a>
+          <a class="related-link" href="#" onclick="showCalcPage('average')"><div class="related-link-icon ic-math" style="border-radius:8px">∑</div>Average Calculator</a>
+          <a class="related-link" href="#" onclick="showCalcPage('stddev')"><div class="related-link-icon ic-math" style="border-radius:8px">σ</div>Std Deviation</a>
+        </div>
+        <div class="ad-banner ad-sidebar"><span>📢 Ad</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGE CALCULATOR -->
+  <div id="cp-age" class="calc-page">
+    <div class="calc-page-inner">
+      <div class="calc-main">
+        <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><a href="#" onclick="showPage('calculators')">Time</a><span>›</span>Age Calculator</div>
+        <div class="calc-tool-card">
+          <h2>Age Calculator</h2>
+          <p class="subtitle">Calculate exact age in years, months, weeks, and days.</p>
+          <div class="input-row">
+            <div class="input-group"><label>Date of Birth</label><input id="age-dob" type="date" value="1990-06-15"/></div>
+            <div class="input-group"><label>Age At Date</label><input id="age-at" type="date"/></div>
+          </div>
+          <button class="calc-btn" onclick="calcAge()">Calculate Age</button>
+          <div class="result-box" id="age-result">
+            <div class="result-label">Your Age</div>
+            <div class="result-main" id="age-years"></div>
+            <div class="result-breakdown">
+              <div class="rb-item"><div class="rb-val" id="age-months"></div><div class="rb-lab">Total Months</div></div>
+              <div class="rb-item"><div class="rb-val" id="age-weeks"></div><div class="rb-lab">Total Weeks</div></div>
+              <div class="rb-item"><div class="rb-val" id="age-days"></div><div class="rb-lab">Total Days</div></div>
+              <div class="rb-item"><div class="rb-val" id="age-next"></div><div class="rb-lab">Next Birthday</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-banner ad-inline"><span>📢 Advertisement</span></div>
+        <div class="seo-content">
+          <h2>How the Age Calculator Works</h2>
+          <p>Enter your date of birth and choose a target date (defaults to today). The calculator computes your exact age broken down into years, months, weeks, and days.</p>
+          <h2>FAQ</h2>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How is age calculated precisely? <span class="faq-icon">+</span></div><div class="faq-a">Age is calculated by subtracting the birth date from the current date, accounting for leap years and varying month lengths.</div></div>
+        </div>
+      </div>
+      <div class="calc-sidebar">
+        <div class="sidebar-widget">
+          <h3>Related Calculators</h3>
+          <a class="related-link" href="#" onclick="showCalcPage('date')"><div class="related-link-icon ic-time" style="border-radius:8px">📅</div>Date Calculator</a>
+          <a class="related-link" href="#" onclick="showCalcPage('timeduration')"><div class="related-link-icon ic-time" style="border-radius:8px">⏱️</div>Time Duration</a>
+        </div>
+        <div class="ad-banner ad-sidebar"><span>📢 Ad</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCRETE CALCULATOR -->
+  <div id="cp-concrete" class="calc-page">
+    <div class="calc-page-inner">
+      <div class="calc-main">
+        <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><a href="#" onclick="showPage('calculators')">Construction</a><span>›</span>Concrete Calculator</div>
+        <div class="calc-tool-card">
+          <h2>Concrete Calculator</h2>
+          <p class="subtitle">Calculate how many cubic yards or cubic meters of concrete you need.</p>
+          <div class="input-row">
+            <div class="input-group"><label>Shape</label><select id="con-shape" onchange="toggleConcreteShape()"><option>Slab / Square</option><option>Cylinder</option><option>Tube</option></select></div>
+            <div class="input-group"><label>Unit</label><select id="con-unit"><option>Feet</option><option>Meters</option></select></div>
+          </div>
+          <div id="con-slab">
+            <div class="input-row">
+              <div class="input-group"><label>Length</label><input id="con-l" type="number" value="10" placeholder="10"/></div>
+              <div class="input-group"><label>Width</label><input id="con-w" type="number" value="10" placeholder="10"/></div>
+            </div>
+            <div class="input-group"><label>Thickness (inches)</label><input id="con-t" type="number" value="4" placeholder="4"/></div>
+          </div>
+          <button class="calc-btn" onclick="calcConcrete()">Calculate Concrete</button>
+          <div class="result-box" id="con-result">
+            <div class="result-label">Concrete Needed</div>
+            <div class="result-main" id="con-yards"></div>
+            <div class="result-breakdown">
+              <div class="rb-item"><div class="rb-val" id="con-bags60"></div><div class="rb-lab">60-lb Bags</div></div>
+              <div class="rb-item"><div class="rb-val" id="con-bags80"></div><div class="rb-lab">80-lb Bags</div></div>
+              <div class="rb-item"><div class="rb-val" id="con-m3"></div><div class="rb-lab">Cubic Meters</div></div>
+              <div class="rb-item"><div class="rb-val" id="con-cost"></div><div class="rb-lab">Est. Cost @ $130/yd³</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ad-banner ad-inline"><span>📢 Advertisement</span></div>
+        <div class="seo-content">
+          <h2>Concrete Volume Formula</h2>
+          <div class="formula-box">Slab Volume = Length × Width × Thickness<br><br>Convert to cubic yards: Divide by 27 (ft³ per yd³)<br><br>Add 10% for waste.</div>
+          <h2>FAQ</h2>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How much does concrete cost? <span class="faq-icon">+</span></div><div class="faq-a">Ready-mix concrete typically costs $100–$150 per cubic yard depending on your location, mix type, and delivery.</div></div>
+        </div>
+      </div>
+      <div class="calc-sidebar">
+        <div class="sidebar-widget">
+          <h3>Related Calculators</h3>
+          <a class="related-link" href="#" onclick="showCalcPage('paint')"><div class="related-link-icon ic-construction" style="border-radius:8px">🖌️</div>Paint Calculator</a>
+          <a class="related-link" href="#" onclick="showCalcPage('tile')"><div class="related-link-icon ic-construction" style="border-radius:8px">🏗️</div>Tile Calculator</a>
+        </div>
+        <div class="ad-banner ad-sidebar"><span>📢 Ad</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LENGTH CONVERTER -->
+  <div id="cp-length" class="calc-page">
+    <div class="calc-page-inner">
+      <div class="calc-main">
+        <div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span><a href="#" onclick="showPage('calculators')">Unit Converters</a><span>›</span>Length Converter</div>
+        <div class="calc-tool-card">
+          <h2>Length Converter</h2>
+          <p class="subtitle">Convert between meters, feet, inches, kilometers, miles and more.</p>
+          <div class="input-row">
+            <div class="input-group"><label>Value</label><input id="len-val" type="number" value="1" placeholder="1" oninput="calcLength()"/></div>
+            <div class="input-group"><label>From</label>
+              <select id="len-from" onchange="calcLength()">
+                <option value="m">Meter</option><option value="km">Kilometer</option><option value="cm">Centimeter</option><option value="mm">Millimeter</option>
+                <option value="ft">Foot</option><option value="in">Inch</option><option value="yd">Yard</option><option value="mi">Mile</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-box show" id="len-result" style="margin-top:1rem">
+            <div id="len-table"></div>
+          </div>
+        </div>
+        <div class="seo-content">
+          <h2>Common Length Conversions</h2>
+          <ul><li>1 meter = 3.28084 feet</li><li>1 mile = 1.60934 kilometers</li><li>1 inch = 2.54 centimeters</li><li>1 yard = 0.9144 meters</li></ul>
+        </div>
+      </div>
+      <div class="calc-sidebar">
+        <div class="sidebar-widget">
+          <h3>Other Converters</h3>
+          <a class="related-link" href="#" onclick="showCalcPage('weight')"><div class="related-link-icon ic-unit" style="border-radius:8px">⚖️</div>Weight Converter</a>
+          <a class="related-link" href="#" onclick="showCalcPage('temperature')"><div class="related-link-icon ic-unit" style="border-radius:8px">🌡️</div>Temperature Converter</a>
+        </div>
+        <div class="ad-banner ad-sidebar"><span>📢 Ad</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUB PAGES for other calculators -->
+  <div id="cp-loan" class="calc-page"><div class="calc-page-inner"><div class="calc-main"><div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span>Finance<span>›</span>Loan Calculator</div><div class="calc-tool-card"><h2>Loan Calculator</h2><p class="subtitle">Calculate monthly payments for any personal or auto loan.</p><div class="input-row"><div class="input-group"><label>Loan Amount ($)</label><input id="loan-amt" type="number" value="20000"/></div><div class="input-group"><label>Annual Rate (%)</label><input id="loan-rate" type="number" value="7.5" step="0.1"/></div></div><div class="input-group"><label>Loan Term (months)</label><input id="loan-term" type="number" value="60"/></div><button class="calc-btn" onclick="calcLoan()">Calculate</button><div class="result-box" id="loan-result"><div class="result-label">Monthly Payment</div><div class="result-main" id="loan-monthly"></div><div class="result-breakdown"><div class="rb-item"><div class="rb-val" id="loan-total"></div><div class="rb-lab">Total Paid</div></div><div class="rb-item"><div class="rb-val" id="loan-int"></div><div class="rb-lab">Total Interest</div></div></div></div></div></div><div class="calc-sidebar"><div class="ad-banner ad-sidebar"><span>📢 Ad</span></div></div></div></div>
+
+  <div id="cp-compound" class="calc-page"><div class="calc-page-inner"><div class="calc-main"><div class="breadcrumb"><a href="#" onclick="showPage('home')">Home</a><span>›</span>Finance<span>›</span>Compound Interest</div><div class="calc-tool-card"><h2>Compound Interest Calculator</h2><p class="subtitle">Calculate how investments grow over time with compound interest.</p><div class="input-row"><div class="input-group"><label>Principal ($)</label><input id="ci-p" type="number" value="10000"/></div><div class="input-group"><label>Annual Rate (%)</label><input id="ci-r" type="number" value="8" step="0.1"/></div></div><div class="input-row"><div class="input-group"><label>Years</label><input id="ci-n" type="number" value="10"/></div><div class="input-group"><label>Compound</label><select id="ci-freq"><option value="1">Annually</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></div></div><button class="calc-btn" onclick="calcCompound()">Calculate</button><div class="result-box" id="ci-result"><div class="result-label">Final Balance</div><div class="result-main" id="ci-bal"></div><div class="result-breakdown"><div class="rb-item"><div class="rb-val" id="ci-gain"></div><div class="rb-lab">Interest Earned</div></div><div class="rb-item"><div class="rb-val" id="ci-mult"></div><div class="rb-lab">Growth Multiple</div></div></div></div></div></div><div class="calc-sidebar"><div class="ad-banner ad-sidebar"><span>📢 Ad</span></div></div></div></div>
+</div><!-- /calcPage -->
+
+
+<!-- ======================================================
+     PAGE: BLOG
+====================================================== -->
+<div id="blog" class="page">
+  <section>
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-label">Learn & Discover</span>
+        <h2>Calculator Blog</h2>
+        <p>Guides, formulas, and explanations to help you understand the math behind everyday decisions.</p>
+      </div>
+      <div class="blog-grid">
+        <a class="blog-card" href="#">
+          <div class="blog-img" style="background:#eff6ff">🏠</div>
+          <div class="blog-body"><div class="blog-meta">Finance · June 12, 2025</div><div class="blog-title">How to Calculate Your Mortgage Payment Step-by-Step</div><div class="blog-excerpt">Understanding the mortgage formula helps you plan smarter and avoid surprises at closing.</div><span class="blog-tag">Finance</span></div>
+        </a>
+        <a class="blog-card" href="#">
+          <div class="blog-img" style="background:#ecfdf5">⚖️</div>
+          <div class="blog-body"><div class="blog-meta">Health · June 10, 2025</div><div class="blog-title">BMI Explained: What Your Number Really Means</div><div class="blog-excerpt">BMI is a starting point, not a verdict. Learn what it measures and what it doesn't.</div><span class="blog-tag">Health</span></div>
+        </a>
+        <a class="blog-card" href="#">
+          <div class="blog-img" style="background:#fef3c7">📊</div>
+          <div class="blog-body"><div class="blog-meta">Math · June 8, 2025</div><div class="blog-title">Percentage Formulas Every Student Should Know</div><div class="blog-excerpt">From simple percentages to percentage change — master the formulas with real examples.</div><span class="blog-tag">Math</span></div>
+        </a>
+        <a class="blog-card" href="#">
+          <div class="blog-img" style="background:#f3f4f6">🏗️</div>
+          <div class="blog-body"><div class="blog-meta">Construction · June 5, 2025</div><div class="blog-title">Concrete Calculation Guide: How Much Do You Need?</div><div class="blog-excerpt">Avoid over-ordering (and wasting money) with this straightforward concrete estimation guide.</div><span class="blog-tag">Construction</span></div>
+        </a>
+        <a class="blog-card" href="#">
+          <div class="blog-img" style="background:#fdf4ff">💰</div>
+          <div class="blog-body"><div class="blog-meta">Finance · June 3, 2025</div><div class="blog-title">Understanding Loan Interest: APR vs Interest Rate</div><div class="blog-excerpt">APR and interest rate are not the same thing — here's exactly what the difference means for your wallet.</div><span class="blog-tag">Finance</span></div>
+        </a>
+        <a class="blog-card" href="#">
+          <div class="blog-img" style="background:#fff7ed">🔥</div>
+          <div class="blog-body"><div class="blog-meta">Health · June 1, 2025</div><div class="blog-title">How Many Calories Should You Eat Per Day?</div><div class="blog-excerpt">Caloric needs vary by age, activity, and goals. Here's how to find your number.</div><span class="blog-tag">Health</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ======================================================
+     PAGE: ABOUT
+====================================================== -->
+<div id="about" class="page">
+  <section>
+    <div class="section-inner" style="max-width:760px">
+      <div class="section-header" style="text-align:left">
+        <span class="section-label">Our Story</span>
+        <h2>About All Calculator</h2>
+      </div>
+      <div class="seo-content" style="margin-top:0">
+        <p>All Calculator was built with one mission: give everyone free access to accurate, fast, and easy-to-use calculators — no sign-ups, no paywalls, no nonsense.</p>
+        <h2>Why We Built This</h2>
+        <p>We were frustrated by slow, cluttered, and ad-heavy calculator sites that required accounts just to use basic tools. All Calculator is the answer: a clean, fast platform with 200+ calculators across finance, health, math, construction, and more.</p>
+        <h2>Our Commitment</h2>
+        <ul>
+          <li>✅ Always free to use</li>
+          <li>✅ No personal data collected or sold</li>
+          <li>✅ Formulas verified by experts</li>
+          <li>✅ Mobile-first, accessibility-first design</li>
+          <li>✅ Continuously updated and expanded</li>
+        </ul>
+        <h2>Contact</h2>
+        <p>Questions or suggestions? Reach us at <strong>hello@all-calculator.net</strong></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ======================================================
+     PAGE: CONTACT
+====================================================== -->
+<div id="contact" class="page">
+  <section>
+    <div class="section-inner" style="max-width:600px">
+      <div class="section-header" style="text-align:left">
+        <span class="section-label">Get in Touch</span>
+        <h2>Contact Us</h2>
+      </div>
+      <div class="calc-tool-card" style="margin-top:1rem">
+        <div class="input-group"><label>Your Name</label><input type="text" placeholder="Jane Smith"/></div>
+        <div class="input-group"><label>Email Address</label><input type="email" placeholder="jane@example.com"/></div>
+        <div class="input-group"><label>Subject</label><select><option>General Question</option><option>Report a Bug</option><option>Request a Calculator</option><option>Partnership</option><option>Advertising</option></select></div>
+        <div class="input-group"><label>Message</label><textarea style="width:100%;padding:.85rem 1rem;border-radius:10px;border:1.5px solid var(--gray-light);font-size:.95rem;font-family:'DM Sans',sans-serif;color:var(--navy);resize:vertical;min-height:140px;outline:none;background:#fff" placeholder="Tell us how we can help…"></textarea></div>
+        <button class="calc-btn" onclick="alert('Message sent! We\'ll reply within 24 hours.')">Send Message</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#" onclick="showPage('home')"><div class="logo-icon">∑</div>All Calculator</a>
+        <p>Free online calculators for finance, math, health, and construction. Fast, accurate, and always free.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Finance</h4>
+        <ul>
+          <li><a href="#" onclick="showCalcPage('mortgage')">Mortgage Calculator</a></li>
+          <li><a href="#" onclick="showCalcPage('loan')">Loan Calculator</a></li>
+          <li><a href="#" onclick="showCalcPage('compound')">Compound Interest</a></li>
+          <li><a href="#" onclick="showCalcPage('investment')">Investment Calculator</a></li>
+          <li><a href="#" onclick="showCalcPage('creditcard')">Credit Card</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Health &amp; Math</h4>
+        <ul>
+          <li><a href="#" onclick="showCalcPage('bmi')">BMI Calculator</a></li>
+          <li><a href="#" onclick="showCalcPage('calories')">Calories Calculator</a></li>
+          <li><a href="#" onclick="showCalcPage('percentage')">Percentage Calculator</a></li>
+          <li><a href="#" onclick="showCalcPage('fraction')">Fraction Calculator</a></li>
+          <li><a href="#" onclick="showCalcPage('average')">Average Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 All Calculator · <a href="https://www.all-calculator.net" style="color:#38bdf8">all-calculator.net</a></span>
+      <div class="footer-links">
+        <a href="#">Privacy</a><a href="#">Terms</a><a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──
+const CALCS = [
+  {id:'mortgage',name:'Mortgage Calculator',cat:'Finance',icon:'🏠',bg:'ic-finance',desc:'Calculate monthly mortgage payments including taxes and insurance.',popular:true},
+  {id:'loan',name:'Loan Calculator',cat:'Finance',icon:'🏦',bg:'ic-finance',desc:'Monthly payments for personal, auto, or student loans.',popular:true},
+  {id:'compound',name:'Compound Interest',cat:'Finance',icon:'📈',bg:'ic-finance',desc:'See how your investments grow with compound interest.',popular:true,badge:'new'},
+  {id:'investment',name:'Investment Calculator',cat:'Finance',icon:'💼',bg:'ic-finance',desc:'Project returns on stocks, ETFs, and portfolios.',popular:false},
+  {id:'creditcard',name:'Credit Card Calculator',cat:'Finance',icon:'💳',bg:'ic-finance',desc:'Pay off credit card debt and see interest costs.',popular:false},
+  {id:'bmi',name:'BMI Calculator',cat:'Health',icon:'⚖️',bg:'ic-health',desc:'Calculate Body Mass Index and healthy weight range.',popular:true},
+  {id:'calories',name:'Calories Calculator',cat:'Health',icon:'🔥',bg:'ic-health',desc:'Daily caloric needs based on age, weight, and activity.',popular:true,badge:'popular'},
+  {id:'bodyfat',name:'Body Fat Calculator',cat:'Health',icon:'💪',bg:'ic-health',desc:'Estimate body fat percentage using measurements.',popular:false},
+  {id:'bmr',name:'BMR Calculator',cat:'Health',icon:'❤️',bg:'ic-health',desc:'Calculate your Basal Metabolic Rate.',popular:false},
+  {id:'idealweight',name:'Ideal Weight',cat:'Health',icon:'🎯',bg:'ic-health',desc:'Find your ideal weight range by height and gender.',popular:false},
+  {id:'percentage',name:'Percentage Calculator',cat:'Math',icon:'%',bg:'ic-math',desc:'Calculate percentages, changes, and ratios instantly.',popular:true,badge:'popular'},
+  {id:'fraction',name:'Fraction Calculator',cat:'Math',icon:'½',bg:'ic-math',desc:'Add, subtract, multiply and divide fractions.',popular:false},
+  {id:'scientific',name:'Scientific Calculator',cat:'Math',icon:'🔬',bg:'ic-math',desc:'Full scientific calculator with trig and log functions.',popular:false,badge:'new'},
+  {id:'average',name:'Average Calculator',cat:'Math',icon:'∑',bg:'ic-math',desc:'Mean, median, mode and range of any dataset.',popular:false},
+  {id:'stddev',name:'Std Deviation',cat:'Math',icon:'σ',bg:'ic-math',desc:'Standard deviation and variance calculator.',popular:false},
+  {id:'concrete',name:'Concrete Calculator',cat:'Construction',icon:'🏗️',bg:'ic-construction',desc:'Calculate cubic yards of concrete for any project.',popular:true},
+  {id:'paint',name:'Paint Calculator',cat:'Construction',icon:'🖌️',bg:'ic-construction',desc:'How many gallons of paint for your room or house.',popular:false},
+  {id:'tile',name:'Tile Calculator',cat:'Construction',icon:'⬜',bg:'ic-construction',desc:'Square footage and tile count for flooring or walls.',popular:false},
+  {id:'flooring',name:'Flooring Calculator',cat:'Construction',icon:'🪵',bg:'ic-construction',desc:'Materials needed for hardwood, carpet, or laminate.',popular:false},
+  {id:'length',name:'Length Converter',cat:'Units',icon:'📏',bg:'ic-unit',desc:'Convert between meters, feet, inches, miles and more.',popular:true},
+  {id:'weight',name:'Weight Converter',cat:'Units',icon:'⚖️',bg:'ic-unit',desc:'Convert between kilograms, pounds, ounces and more.',popular:false},
+  {id:'temperature',name:'Temperature Converter',cat:'Units',icon:'🌡️',bg:'ic-unit',desc:'Celsius, Fahrenheit, and Kelvin conversions.',popular:false},
+  {id:'age',name:'Age Calculator',cat:'Time',icon:'🎂',bg:'ic-time',desc:'Calculate exact age in years, months, weeks, and days.',popular:true,badge:'popular'},
+  {id:'date',name:'Date Calculator',cat:'Time',icon:'📅',bg:'ic-time',desc:'Add or subtract days from any date.',popular:false},
+  {id:'timeduration',name:'Time Duration',cat:'Time',icon:'⏱️',bg:'ic-time',desc:'Calculate time between two events.',popular:false},
+];
+
+// ── RENDER GRIDS ──
+function renderCalcCard(c){
+  return `<a class="calc-card" href="#" onclick="showCalcPage('${c.id}')">
+    <div class="calc-card-top">
+      <div class="calc-thumb ${c.bg}">${c.icon}</div>
+      <div class="calc-name">${c.name}</div>
+    </div>
+    <div class="calc-desc">${c.desc}</div>
+    ${c.badge?`<span class="calc-badge badge-${c.badge==='new'?'new':'popular'}">${c.badge==='new'?'✨ New':'🔥 Popular'}</span>`:''}
+  </a>`;
+}
+
+document.getElementById('popularGrid').innerHTML = CALCS.filter(c=>c.popular).slice(0,8).map(renderCalcCard).join('');
+document.getElementById('latestGrid').innerHTML = CALCS.slice(-6).reverse().map(renderCalcCard).join('');
+
+// All calcs page
+const allGrid = document.getElementById('allCalcGrid');
+const catFilters = document.getElementById('catFilters');
+const cats = [...new Set(CALCS.map(c=>c.cat))];
+let activeFilter = 'All';
+
+function renderFilters(){
+  catFilters.innerHTML = ['All',...cats].map(c=>`
+    <button onclick="filterCalcs('${c}')" style="padding:.5rem 1.25rem;border-radius:20px;border:1.5px solid ${c===activeFilter?'var(--blue)':'var(--gray-light)'};background:${c===activeFilter?'var(--blue)':'#fff'};color:${c===activeFilter?'#fff':'var(--gray)'};cursor:pointer;font-weight:600;font-size:.85rem;font-family:'DM Sans',sans-serif;transition:.2s">${c}</button>
+  `).join('');
+}
+function filterCalcs(cat){
+  activeFilter=cat;
+  renderFilters();
+  const data = cat==='All' ? CALCS : CALCS.filter(c=>c.cat===cat);
+  allGrid.innerHTML = data.map(renderCalcCard).join('');
+}
+renderFilters();
+allGrid.innerHTML = CALCS.map(renderCalcCard).join('');
+
+// ── PAGE ROUTING ──
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id)?.classList.add('active');
+  document.querySelectorAll('.calc-page').forEach(p=>p.classList.remove('active'));
+  window.scrollTo(0,0);
+  document.getElementById('navMenu').classList.remove('open');
+}
+function showCalcPage(id){
+  showPage('calcPage');
+  document.querySelectorAll('.calc-page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById('cp-'+id);
+  if(el){el.classList.add('active');}
+  else{
+    // Generic stub
+    document.getElementById('cp-loan').classList.add('active');
+  }
+  // Run length converter on load
+  if(id==='length') calcLength();
+}
+function toggleNav(){document.getElementById('navMenu').classList.toggle('open');}
+
+// ── DARK MODE ──
+let dark=false;
+function toggleDark(){
+  dark=!dark;
+  document.body.classList.toggle('dark',dark);
+  document.getElementById('darkBtn').textContent=dark?'☀️':'🌙';
+}
+
+// ── SEARCH ──
+function handleSearch(q){
+  const box=document.getElementById('searchResults');
+  if(!q){box.classList.remove('show');return;}
+  const res=CALCS.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())||c.cat.toLowerCase().includes(q.toLowerCase())).slice(0,6);
+  if(!res.length){box.classList.remove('show');return;}
+  box.innerHTML=res.map(c=>`<div class="sr-item" onmousedown="showCalcPage('${c.id}')">${c.icon} ${c.name} <span class="sr-cat">${c.cat}</span></div>`).join('');
+  box.classList.add('show');
+}
+function hideSearch(){setTimeout(()=>document.getElementById('searchResults').classList.remove('show'),200);}
+
+// ── FAQ ──
+function toggleFaq(el){
+  const a=el.nextElementSibling;
+  const ic=el.querySelector('.faq-icon');
+  a.classList.toggle('open');
+  ic.classList.toggle('open');
+}
+
+// ── MORTGAGE CALC ──
+function calcMortgage(){
+  const price=+document.getElementById('m-price').value;
+  const down=+document.getElementById('m-down').value;
+  const term=+document.getElementById('m-term').value;
+  const rate=+document.getElementById('m-rate').value;
+  const tax=+document.getElementById('m-tax').value;
+  const ins=+document.getElementById('m-ins').value;
+  const P=price-down;
+  const r=rate/100/12;
+  const n=term*12;
+  const pi=r===0 ? P/n : P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  const monthly=pi+tax/12+ins/12;
+  const totalInt=pi*n - P;
+  const fmt=v=>'$'+Math.round(v).toLocaleString();
+  document.getElementById('m-monthly').textContent=fmt(monthly)+'/mo';
+  document.getElementById('m-pi').textContent=fmt(pi);
+  document.getElementById('m-taxm').textContent=fmt(tax/12);
+  document.getElementById('m-insm').textContent=fmt(ins/12);
+  document.getElementById('m-total-int').textContent=fmt(totalInt);
+  // Donut chart using CSS
+  const pct=Math.round(pi/monthly*100);
+  const chart=document.getElementById('m-chart');
+  chart.innerHTML=`
+    <div style="text-align:center">
+      <div style="display:inline-flex;gap:2rem;align-items:center">
+        <div style="position:relative;width:140px;height:140px">
+          <svg viewBox="0 0 36 36" style="width:140px;height:140px;transform:rotate(-90deg)">
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#e2e8f0" stroke-width="4"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="${pct} ${100-pct}" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="${Math.round(tax/monthly*100)} ${100-Math.round(tax/monthly*100)}" stroke-dashoffset="${-pct}" stroke-linecap="round"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Syne',sans-serif">
+            <div style="font-size:.65rem;color:var(--gray)">Monthly</div>
+            <div style="font-size:1rem;font-weight:800;color:var(--navy)">${fmt(monthly)}</div>
+          </div>
+        </div>
+        <div style="text-align:left">
+          <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem"><div style="width:12px;height:12px;background:#2563eb;border-radius:3px"></div><span style="font-size:.8rem">P&amp;I ${pct}%</span></div>
+          <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem"><div style="width:12px;height:12px;background:#38bdf8;border-radius:3px"></div><span style="font-size:.8rem">Tax ${Math.round(tax/monthly*100)}%</span></div>
+          <div style="display:flex;align-items:center;gap:.5rem"><div style="width:12px;height:12px;background:#e2e8f0;border-radius:3px"></div><span style="font-size:.8rem">Insurance ${Math.round(ins/monthly*100)}%</span></div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('m-result').classList.add('show');
+}
+
+// ── BMI CALC ──
+function toggleBmiUnit(){
+  const u=document.getElementById('bmi-unit').value;
+  document.getElementById('bmi-imperial').style.display=u==='imperial'?'grid':'none';
+  document.getElementById('bmi-metric').style.display=u==='metric'?'grid':'none';
+  document.getElementById('bmi-wlabel').textContent=u==='imperial'?'Weight (lbs)':'Weight (kg)';
+}
+function calcBMI(){
+  const u=document.getElementById('bmi-unit').value;
+  let h,w;
+  if(u==='imperial'){
+    const ft=+document.getElementById('bmi-ft').value;
+    const inch=+document.getElementById('bmi-in').value;
+    h=(ft*12+inch)*0.0254;
+    w=+document.getElementById('bmi-weight').value*0.453592;
+  } else {
+    h=+document.getElementById('bmi-cm').value/100;
+    w=+document.getElementById('bmi-weight').value;
+  }
+  const bmi=w/(h*h);
+  let cat,col;
+  if(bmi<18.5){cat='Underweight';col='#38bdf8';}
+  else if(bmi<25){cat='Normal Weight ✅';col='#10b981';}
+  else if(bmi<30){cat='Overweight';col='#f59e0b';}
+  else{cat='Obese';col='#ef4444';}
+  const minW=18.5*h*h, maxW=24.9*h*h;
+  const toDisp=v=>u==='imperial'?Math.round(v/0.453592)+' lbs':Math.round(v)+' kg';
+  document.getElementById('bmi-val').textContent=bmi.toFixed(1);
+  document.getElementById('bmi-cat').textContent=cat;
+  document.getElementById('bmi-cat').style.color=col;
+  document.getElementById('bmi-healthy').textContent=toDisp(minW)+' – '+toDisp(maxW);
+  document.getElementById('bmi-ideal').textContent=toDisp((minW+maxW)/2);
+  document.getElementById('bmi-result').classList.add('show');
+}
+
+// ── PERCENTAGE CALC ──
+let pctTab=0;
+function switchPctTab(i){
+  [0,1,2].forEach(j=>{
+    document.getElementById('ptab'+j).style.background=j===i?'var(--blue)':'transparent';
+    document.getElementById('ptab'+j).style.color=j===i?'#fff':'var(--gray)';
+    document.getElementById('ptab-content'+j).style.display=j===i?'block':'none';
+  });
+  pctTab=i;
+}
+function calcPercentage(){
+  let val,label,explain;
+  if(pctTab===0){
+    const p=+document.getElementById('p-pct').value;
+    const n=+document.getElementById('p-num').value;
+    val=p/100*n;
+    label='Result'; explain=`${p}% of ${n} = ${val.toFixed(4)}`;
+  } else if(pctTab===1){
+    const orig=+document.getElementById('p-orig').value;
+    const nw=+document.getElementById('p-new').value;
+    val=((nw-orig)/Math.abs(orig)*100);
+    label='Percentage Change'; explain=`From ${orig} to ${nw}: ${val>=0?'+':''}${val.toFixed(2)}%`;
+  } else {
+    const x=+document.getElementById('p-x').value;
+    const y=+document.getElementById('p-y').value;
+    val=x/y*100;
+    label='Result'; explain=`${x} is ${val.toFixed(4)}% of ${y}`;
+  }
+  document.getElementById('pct-rlabel').textContent=label;
+  document.getElementById('pct-val').textContent=(pctTab===1?(val>=0?'+':'')+val.toFixed(2)+'%':val.toFixed(4));
+  document.getElementById('pct-explain').textContent=explain;
+  document.getElementById('pct-result').classList.add('show');
+}
+
+// ── AGE CALC ──
+function calcAge(){
+  const dob=new Date(document.getElementById('age-dob').value);
+  const at=document.getElementById('age-at').value ? new Date(document.getElementById('age-at').value) : new Date();
+  if(isNaN(dob)){return;}
+  let years=at.getFullYear()-dob.getFullYear();
+  let months=at.getMonth()-dob.getMonth();
+  let days=at.getDate()-dob.getDate();
+  if(days<0){months--;days+=new Date(at.getFullYear(),at.getMonth(),0).getDate();}
+  if(months<0){years--;months+=12;}
+  const diffMs=at-dob;
+  const totalDays=Math.floor(diffMs/86400000);
+  const next=new Date(at.getFullYear(),dob.getMonth(),dob.getDate());
+  if(next<=at) next.setFullYear(at.getFullYear()+1);
+  const daysToNext=Math.ceil((next-at)/86400000);
+  document.getElementById('age-years').textContent=`${years} years, ${months} months, ${days} days`;
+  document.getElementById('age-months').textContent=Math.floor(totalDays/30.44).toLocaleString();
+  document.getElementById('age-weeks').textContent=Math.floor(totalDays/7).toLocaleString();
+  document.getElementById('age-days').textContent=totalDays.toLocaleString();
+  document.getElementById('age-next').textContent=`In ${daysToNext} days`;
+  document.getElementById('age-result').classList.add('show');
+}
+// Set today default
+document.getElementById('age-at').value=new Date().toISOString().split('T')[0];
+
+// ── CONCRETE CALC ──
+function calcConcrete(){
+  const l=+document.getElementById('con-l').value;
+  const w=+document.getElementById('con-w').value;
+  const t=+document.getElementById('con-t').value/12;
+  const ft3=l*w*t;
+  const yd3=ft3/27;
+  const m3=ft3*0.0283168;
+  document.getElementById('con-yards').textContent=yd3.toFixed(2)+' yd³';
+  document.getElementById('con-bags60').textContent=Math.ceil(yd3*45)+' bags';
+  document.getElementById('con-bags80').textContent=Math.ceil(yd3*34)+' bags';
+  document.getElementById('con-m3').textContent=m3.toFixed(2)+' m³';
+  document.getElementById('con-cost').textContent='$'+Math.round(yd3*130).toLocaleString();
+  document.getElementById('con-result').classList.add('show');
+}
+
+// ── LOAN CALC ──
+function calcLoan(){
+  const P=+document.getElementById('loan-amt').value;
+  const r=+document.getElementById('loan-rate').value/100/12;
+  const n=+document.getElementById('loan-term').value;
+  const m=r===0 ? P/n : P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  const total=m*n;
+  const fmt=v=>'$'+v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  document.getElementById('loan-monthly').textContent=fmt(m)+'/mo';
+  document.getElementById('loan-total').textContent=fmt(total);
+  document.getElementById('loan-int').textContent=fmt(total-P);
+  document.getElementById('loan-result').classList.add('show');
+}
+
+// ── COMPOUND INTEREST ──
+function calcCompound(){
+  const P=+document.getElementById('ci-p').value;
+  const r=+document.getElementById('ci-r').value/100;
+  const n=+document.getElementById('ci-n').value;
+  const k=+document.getElementById('ci-freq').value;
+  const A=P*Math.pow(1+r/k,k*n);
+  const fmt=v=>'$'+Math.round(v).toLocaleString();
+  document.getElementById('ci-bal').textContent=fmt(A);
+  document.getElementById('ci-gain').textContent=fmt(A-P);
+  document.getElementById('ci-mult').textContent=(A/P).toFixed(2)+'×';
+  document.getElementById('ci-result').classList.add('show');
+}
+
+// ── LENGTH CONVERTER ──
+const lenFactors={m:1,km:1000,cm:.01,mm:.001,ft:.3048,in:.0254,yd:.9144,mi:1609.344};
+const lenNames={m:'Meter',km:'Kilometer',cm:'Centimeter',mm:'Millimeter',ft:'Foot',in:'Inch',yd:'Yard',mi:'Mile'};
+function calcLength(){
+  const val=+document.getElementById('len-val').value||1;
+  const from=document.getElementById('len-from').value;
+  const base=val*lenFactors[from];
+  const rows=Object.keys(lenFactors).map(u=>{
+    const converted=base/lenFactors[u];
+    const disp=converted>=0.001&&converted<1e7 ? +converted.toPrecision(6) : converted.toExponential(4);
+    return `<div style="display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--gray-light);font-size:.9rem"><span style="color:var(--gray)">${lenNames[u]}</span><strong>${disp.toLocaleString()} ${u}</strong></div>`;
+  }).join('');
+  document.getElementById('len-table').innerHTML=rows;
+}
+calcLength();
+</script>
+
+<!-- Schema Markup -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"All Calculator",
+  "url":"https://www.all-calculator.net",
+  "description":"Free online calculators for finance, math, health, and construction.",
+  "potentialAction":{"@type":"SearchAction","target":"https://www.all-calculator.net/search?q={search_term_string}","query-input":"required name=search_term_string"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"All Calculator",
+  "url":"https://www.all-calculator.net",
+  "logo":"https://www.all-calculator.net/logo.png",
+  "contactPoint":{"@type":"ContactPoint","email":"hello@all-calculator.net","contactType":"Customer Support"}
+}
+</script>
+
+</body>
+</html>
